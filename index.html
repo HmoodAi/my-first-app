@@ -2,400 +2,196 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<meta name="theme-color" content="#1e40af">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="استراحتنا">
 <title>استراحتنا</title>
 <link rel="manifest" href="manifest.json">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --blue: #1e40af; --blue2: #3b82f6; --blue3: #eff6ff;
-    --green: #15803d; --green-bg: #f0fdf4; --green-border: #bbf7d0;
-    --amber: #854d0e; --amber-bg: #fefce8; --amber-border: #fde68a;
-    --gray: #6b7280; --gray-bg: #f9fafb; --gray-border: #e5e7eb;
-    --text: #111827; --text2: #6b7280; --text3: #9ca3af;
-    --bg: #f3f4f6; --white: #ffffff;
-    --border: #e5e7eb; --radius: 16px; --radius-sm: 12px;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body {
-    height: 100%; overflow: hidden;
-    font-family: 'Tajawal', sans-serif;
-    background: var(--bg); color: var(--text);
-    -webkit-font-smoothing: antialiased;
-  }
-  .app {
-    height: 100vh; display: flex; flex-direction: column;
-    max-width: 480px; margin: 0 auto; position: relative; overflow: hidden;
-  }
+:root {
+  --text:    #111827;
+  --text2:   #6b7280;
+  --text3:   #9ca3af;
+  --bg:      #f9fafb;
+  --white:   #ffffff;
+  --border:  #e5e7eb;
+  --green:   #15803d;
+  --green-bg:#f0fdf4;
+  --green-br:#bbf7d0;
+  --amber:   #92400e;
+  --amber-bg:#fffbeb;
+  --amber-br:#fcd34d;
+  --red:     #991b1b;
+  --red-bg:  #fef2f2;
+  --red-br:  #fca5a5;
+  --radius:  14px;
+  --radius-sm:10px;
+}
+* { box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent; }
+html,body { height:100%; overflow:hidden; font-family:'Tajawal',sans-serif; background:var(--bg); color:var(--text); -webkit-font-smoothing:antialiased; }
+.app { height:100vh; display:flex; flex-direction:column; max-width:480px; margin:0 auto; }
 
-  /* Header — gradient أزرق */
-  .header {
-    padding: 48px 20px 20px;
-    background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
-    flex-shrink: 0; position: relative;
-  }
-  .header-top { display: flex; align-items: center; justify-content: space-between; }
-  .header-title { font-size: 22px; font-weight: 700; color: #fff; }
-  .header-sub { font-size: 13px; color: rgba(255,255,255,0.75); margin-top: 2px; }
-  .header-badge {
-    background: rgba(255,255,255,0.2);
-    border-radius: 20px; padding: 6px 12px;
-    font-size: 12px; color: #fff;
-    display: flex; align-items: center; gap: 6px;
-  }
-  .pulse-dot {
-    width: 7px; height: 7px; border-radius: 50%; background: #4ade80;
-    animation: pulse 2s infinite;
-  }
-  @keyframes pulse {
-    0%,100% { opacity:1; transform:scale(1); }
-    50% { opacity:0.5; transform:scale(0.85); }
-  }
+/* ── Header ── */
+.header { background:var(--white); border-bottom:1px solid var(--border); padding:44px 18px 14px; flex-shrink:0; }
+.hrow { display:flex; align-items:center; justify-content:space-between; }
+.htitle { font-size:20px; font-weight:700; color:var(--text); }
+.hname  { font-size:13px; color:var(--text2); margin-top:2px; }
+.hlive  { display:flex; align-items:center; gap:5px; font-size:12px; color:var(--green); background:var(--green-bg); border:1px solid var(--green-br); padding:4px 10px; border-radius:20px; }
+.hlive-dot { width:6px; height:6px; border-radius:50%; background:var(--green); animation:blink 2s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.4} }
+.stats { display:flex; gap:8px; margin-top:12px; }
+.stat { flex:1; background:var(--bg); border-radius:var(--radius-sm); padding:8px; text-align:center; }
+.stat-n { font-size:22px; font-weight:700; color:var(--text); }
+.stat-l { font-size:10px; color:var(--text3); margin-top:1px; }
 
-  /* Filter pills داخل الهيدر */
-  .header-pills { display: flex; gap: 8px; margin-top: 16px; }
-  .h-pill {
-    padding: 6px 14px; border-radius: 20px;
-    font-size: 12px; font-weight: 500; cursor: pointer;
-    background: rgba(255,255,255,0.15); color: rgba(255,255,255,0.85);
-    border: 1px solid rgba(255,255,255,0.2); transition: all 0.2s;
-    font-family: 'Tajawal', sans-serif;
-  }
-  .h-pill.active { background: #fff; color: var(--blue); border-color: #fff; }
+/* ── Screens ── */
+.screens { flex:1; overflow:hidden; position:relative; }
+.screen { position:absolute; inset:0; overflow-y:auto; padding:14px; opacity:0; pointer-events:none; transform:translateX(16px); transition:all .2s ease; }
+.screen.active { opacity:1; pointer-events:all; transform:translateX(0); }
 
-  /* Screens */
-  .screens { flex: 1; overflow: hidden; position: relative; }
-  .screen {
-    position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden;
-    padding: 14px; opacity: 0; pointer-events: none;
-    transform: translateX(20px); transition: all 0.22s ease;
-  }
-  .screen.active { opacity: 1; pointer-events: all; transform: translateX(0); }
+/* ── GPS status bar ── */
+.gps-bar { display:flex; align-items:center; gap:10px; background:var(--white); border:1px solid var(--border); border-radius:var(--radius); padding:12px 14px; margin-bottom:12px; }
+.gps-icon { font-size:18px; flex-shrink:0; }
+.gps-text { flex:1; font-size:13px; color:var(--text2); }
+.gps-val  { font-size:13px; font-weight:500; color:var(--text); }
+.gps-bar.near { border-color:var(--green-br); background:var(--green-bg); }
+.gps-bar.near .gps-text { color:var(--green); }
 
-  /* Bottom Nav */
-  .nav {
-    display: flex; border-top: 1px solid var(--border);
-    background: var(--white); flex-shrink: 0;
-    padding-bottom: env(safe-area-inset-bottom, 8px);
-  }
-  .nav-btn {
-    flex: 1; padding: 10px 4px 8px;
-    display: flex; flex-direction: column; align-items: center; gap: 3px;
-    cursor: pointer; color: var(--gray);
-    font-size: 10px; font-family: 'Tajawal', sans-serif;
-    border: none; background: transparent; transition: color 0.2s;
-  }
-  .nav-btn.active { color: var(--blue); }
-  .nav-btn svg { width: 22px; height: 22px; stroke-width: 1.5; }
+/* ── Distance display ── */
+.dist-wrap { text-align:center; padding:16px 0 12px; }
+.dist-num  { font-size:48px; font-weight:700; color:var(--text); line-height:1; }
+.dist-unit { font-size:14px; color:var(--text2); margin-top:4px; }
+.dist-lbl  { font-size:12px; color:var(--text3); margin-top:6px; }
 
-  /* Summary bar */
-  .summary-bar { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin-bottom: 12px; }
-  .sum-cell {
-    background: var(--white); border: 1px solid var(--border);
-    border-radius: var(--radius-sm); padding: 10px 8px; text-align: center;
-  }
-  .sum-num { font-size: 22px; font-weight: 700; color: var(--text); }
-  .sum-label { font-size: 11px; color: var(--text2); margin-top: 2px; }
+/* ── Members list ── */
+.members-card { background:var(--white); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; }
+.sec-lbl { font-size:11px; color:var(--text3); padding:12px 14px 6px; letter-spacing:.4px; }
+.member { display:flex; align-items:center; gap:11px; padding:10px 14px; border-bottom:1px solid var(--border); }
+.member:last-child { border-bottom:none; }
+.av { width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; flex-shrink:0; }
+.av-here  { background:var(--green-bg); color:var(--green); }
+.av-road  { background:var(--amber-bg); color:var(--amber); }
+.av-away  { background:var(--bg); color:var(--text3); }
+.m-info { flex:1; }
+.m-name { font-size:14px; font-weight:500; color:var(--text); }
+.m-sub  { font-size:11px; color:var(--text3); margin-top:1px; }
+.status-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+.dot-here { background:var(--green); }
+.dot-road { background:#f59e0b; }
+.dot-away { background:var(--border); }
 
-  /* Cards */
-  .card {
-    background: var(--white); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 16px; margin-bottom: 10px;
-  }
-  .card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
-  .icon-box {
-    width: 38px; height: 38px; border-radius: 10px;
-    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
-  }
-  .icon-box svg { width: 20px; height: 20px; }
-  .icon-blue { background: #eff6ff; color: var(--blue); }
-  .icon-green { background: var(--green-bg); color: var(--green); }
-  .card-title { font-size: 14px; font-weight: 600; color: var(--text); }
-  .card-sub { font-size: 12px; color: var(--text2); margin-top: 1px; }
+/* ── Arrived hero ── */
+.arrived-hero { background:var(--green-bg); border:1px solid var(--green-br); border-radius:var(--radius); padding:18px; text-align:center; margin-bottom:12px; }
+.arrived-icon  { font-size:32px; margin-bottom:6px; }
+.arrived-title { font-size:16px; font-weight:700; color:var(--green); }
+.arrived-sub   { font-size:12px; color:#166534; margin-top:3px; }
 
-  /* Badges */
-  .badge {
-    display: inline-flex; align-items: center; gap: 5px;
-    font-size: 11px; font-weight: 600;
-    padding: 4px 10px; border-radius: 20px;
-  }
-  .badge-green { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
-  .badge-amber { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber-border); }
-  .badge-muted { background: var(--gray-bg); color: var(--gray); border: 1px solid var(--gray-border); }
-  .badge-blue { background: #eff6ff; color: var(--blue); border: 1px solid #bfdbfe; }
+/* ── Notif items ── */
+.notif-card { background:var(--white); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; }
+.notif-item { display:flex; gap:11px; padding:11px 14px; border-bottom:1px solid var(--border); align-items:flex-start; }
+.notif-item:last-child { border-bottom:none; }
+.notif-ic { width:34px; height:34px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:16px; flex-shrink:0; }
+.notif-body { flex:1; }
+.notif-t  { font-size:13px; font-weight:500; color:var(--text); margin-bottom:2px; }
+.notif-d  { font-size:12px; color:var(--text2); }
+.notif-ts { font-size:11px; color:var(--text3); margin-top:3px; }
 
-  .divider { height: 1px; background: var(--border); margin: 10px 0; }
+/* ── Settings ── */
+.scard { background:var(--white); border:1px solid var(--border); border-radius:var(--radius); padding:14px; margin-bottom:10px; }
+.s-hd { display:flex; align-items:center; gap:10px; margin-bottom:12px; }
+.s-num { width:26px; height:26px; border-radius:50%; background:#1d4ed8; color:#fff; font-size:12px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.s-num.done { background:var(--green-bg); color:var(--green); border:1px solid var(--green-br); }
+.s-title { font-size:14px; font-weight:500; color:var(--text); }
+.s-sub   { font-size:12px; color:var(--text2); margin-top:1px; }
+.inp-lbl { font-size:12px; color:var(--text2); margin-bottom:5px; }
+.inp-wrap { margin-bottom:10px; }
+input[type=text] { width:100%; background:var(--bg); border:1px solid var(--border); border-radius:var(--radius-sm); padding:10px 12px; color:var(--text); font-size:14px; font-family:'Tajawal',sans-serif; outline:none; transition:border .2s; }
+input[type=text]:focus { border-color:#3b82f6; }
+.loc-status { font-size:12px; color:var(--text2); margin-bottom:10px; }
+.abtn { width:100%; padding:11px; border-radius:var(--radius-sm); border:1px solid #bfdbfe; background:#eff6ff; color:#1d4ed8; font-size:13px; font-weight:500; font-family:'Tajawal',sans-serif; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:6px; transition:all .2s; }
+.abtn:hover { background:#dbeafe; }
+.abtn:active { transform:scale(.98); }
+.abtn svg { width:15px; height:15px; }
+.abtn.success { border-color:var(--green-br); background:var(--green-bg); color:var(--green); }
+.share-box { background:var(--bg); border:1px solid var(--border); border-radius:var(--radius-sm); padding:9px 12px; font-size:11px; color:#1d4ed8; font-family:monospace; word-break:break-all; direction:ltr; margin-bottom:8px; }
+.prog-bar { height:3px; border-radius:2px; background:var(--border); margin-top:8px; overflow:hidden; }
+.prog-fill { height:100%; border-radius:2px; background:#3b82f6; transition:width .4s; }
+.sec-title { font-size:11px; color:var(--text3); letter-spacing:.5px; margin-bottom:8px; }
 
-  /* Toggle */
-  .toggle {
-    width: 40px; height: 22px; border-radius: 11px;
-    background: var(--gray-border); position: relative; cursor: pointer;
-    transition: background 0.2s; flex-shrink: 0; border: none;
-  }
-  .toggle.on { background: var(--blue2); }
-  .toggle::after {
-    content: ''; width: 18px; height: 18px; border-radius: 50%;
-    background: #fff; position: absolute; top: 2px; right: 2px; transition: right 0.2s;
-  }
-  .toggle.on::after { right: 20px; }
+/* ── Bottom nav ── */
+.nav { display:flex; border-top:1px solid var(--border); background:var(--white); flex-shrink:0; padding-bottom:env(safe-area-inset-bottom,6px); }
+.nb { flex:1; padding:9px 4px 7px; display:flex; flex-direction:column; align-items:center; gap:3px; cursor:pointer; color:var(--text3); font-size:10px; font-family:'Tajawal',sans-serif; border:none; background:transparent; transition:color .2s; }
+.nb.active { color:#1d4ed8; }
+.nb svg { width:22px; height:22px; stroke-width:1.5; }
 
-  /* Members */
-  .member-item {
-    display: flex; align-items: center; gap: 12px;
-    padding: 10px 0; border-bottom: 1px solid var(--border);
-  }
-  .member-item:last-child { border-bottom: none; }
-  .avatar {
-    width: 40px; height: 40px; border-radius: 12px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 14px; font-weight: 700; flex-shrink: 0;
-  }
-  .av-arrived { background: var(--green-bg); color: var(--green); outline: 2px solid var(--green-border); }
-  .av-away { background: var(--gray-bg); color: var(--gray); }
-  .av-driving { background: var(--amber-bg); color: var(--amber); outline: 2px solid var(--amber-border); }
-  .member-name { font-size: 14px; font-weight: 600; color: var(--text); }
-  .member-status { font-size: 11px; color: var(--text2); margin-top: 2px; }
-
-  /* Checkin button */
-  .checkin-btn {
-    width: 100%; padding: 15px; border-radius: var(--radius);
-    border: none; cursor: pointer; font-size: 15px; font-weight: 700;
-    font-family: 'Tajawal', sans-serif; margin-top: 4px;
-    display: flex; align-items: center; justify-content: center; gap: 8px;
-    transition: all 0.2s;
-  }
-  .checkin-btn:active { transform: scale(0.98); }
-  .btn-primary { background: linear-gradient(135deg,#1e40af,#3b82f6); color: #fff; }
-  .btn-success { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
-  .btn-primary svg, .btn-success svg { width: 18px; height: 18px; }
-
-  /* Detection status rows */
-  .detect-status {
-    display: flex; align-items: center; gap: 10px;
-    background: var(--gray-bg); border-radius: var(--radius-sm);
-    padding: 12px 14px; margin-bottom: 10px;
-    border: 1px solid var(--border);
-  }
-  .detect-icon { font-size: 20px; }
-  .detect-text { flex: 1; font-size: 13px; color: var(--text2); }
-  .detect-val { font-size: 13px; font-weight: 600; color: var(--text); }
-
-  /* Distance ring */
-  .dist-ring { text-align: center; padding: 16px 0 12px; }
-  .dist-circle {
-    width: 100px; height: 100px; border-radius: 50%;
-    border: 3px solid var(--gray-border);
-    display: inline-flex; flex-direction: column;
-    align-items: center; justify-content: center;
-    margin-bottom: 8px; transition: border-color 0.3s;
-  }
-  .dist-circle.near { border-color: var(--green); }
-  .dist-num { font-size: 24px; font-weight: 700; color: var(--text); }
-  .dist-unit { font-size: 11px; color: var(--text2); }
-  .dist-label { font-size: 13px; color: var(--text2); }
-
-  /* Notifications */
-  .notif-item {
-    display: flex; gap: 12px; padding: 12px 0;
-    border-bottom: 1px solid var(--border);
-  }
-  .notif-item:last-child { border-bottom: none; }
-  .notif-icon-wrap {
-    width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0;
-    display: flex; align-items: center; justify-content: center; font-size: 18px;
-  }
-  .notif-body { flex: 1; }
-  .notif-title { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 2px; }
-  .notif-desc { font-size: 12px; color: var(--text2); line-height: 1.5; }
-  .notif-time { font-size: 11px; color: var(--text3); margin-top: 4px; }
-
-  /* Settings */
-  .setup-step {
-    background: var(--white); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 16px; margin-bottom: 10px;
-  }
-  .step-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
-  .step-num {
-    width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 13px; font-weight: 700;
-    background: var(--blue); color: #fff;
-  }
-  .step-num.done { background: var(--green-bg); color: var(--green); border: 1px solid var(--green-border); }
-  .step-title { font-size: 14px; font-weight: 600; color: var(--text); }
-  .step-sub { font-size: 12px; color: var(--text2); margin-top: 1px; }
-
-  input[type=text], input[type=number] {
-    width: 100%; background: var(--gray-bg); border: 1px solid var(--border);
-    border-radius: var(--radius-sm); padding: 10px 12px;
-    color: var(--text); font-size: 14px; font-family: 'Tajawal', sans-serif;
-    outline: none; transition: border 0.2s;
-  }
-  input[type=text]:focus, input[type=number]:focus { border-color: var(--blue2); }
-  .input-label { font-size: 12px; color: var(--text2); margin-bottom: 6px; }
-  .input-wrap { margin-bottom: 10px; }
-
-  .action-btn {
-    width: 100%; padding: 11px; border-radius: var(--radius-sm);
-    border: 1px solid #bfdbfe; background: #eff6ff;
-    color: var(--blue); font-size: 13px; font-weight: 500;
-    font-family: 'Tajawal', sans-serif; cursor: pointer;
-    transition: all 0.2s; display: flex; align-items: center;
-    justify-content: center; gap: 6px;
-  }
-  .action-btn:hover { background: #dbeafe; }
-  .action-btn:active { transform: scale(0.98); }
-  .action-btn svg { width: 16px; height: 16px; }
-  .action-btn.success { border-color: var(--green-border); background: var(--green-bg); color: var(--green); }
-
-  .prog-bar { height: 4px; border-radius: 2px; background: var(--gray-border); margin-top: 10px; overflow: hidden; }
-  .prog-fill { height: 100%; border-radius: 2px; background: var(--blue2); transition: width 0.5s; }
-
-  .section-label {
-    font-size: 11px; font-weight: 700; letter-spacing: 1px;
-    color: var(--text3); text-transform: uppercase; margin-bottom: 10px;
-  }
-
-  .wifi-chip {
-    display: flex; align-items: center; gap: 6px;
-    background: #eff6ff; border: 1px solid #bfdbfe;
-    border-radius: 8px; padding: 6px 10px; font-size: 12px; color: var(--blue);
-    margin-top: 8px;
-  }
-  .wifi-chip svg { width: 14px; height: 14px; }
-
-  .arrived-hero {
-    background: var(--green-bg); border: 1px solid var(--green-border);
-    border-radius: var(--radius); padding: 20px; text-align: center; margin-bottom: 12px;
-  }
-  .arrived-hero-icon { font-size: 36px; margin-bottom: 8px; }
-  .arrived-hero-title { font-size: 17px; font-weight: 700; color: var(--green); }
-  .arrived-hero-sub { font-size: 13px; color: #166534; margin-top: 4px; }
-
-  .row-between {
-    display: flex; align-items: center; justify-content: space-between;
-    font-size: 13px; color: var(--text2); margin-bottom: 10px;
-  }
-  .row-between:last-child { margin-bottom: 0; }
-
-  .share-link-box {
-    background: var(--gray-bg); border-radius: var(--radius-sm);
-    padding: 10px 12px; font-size: 12px; color: var(--blue);
-    font-family: monospace; word-break: break-all; direction: ltr;
-    border: 1px solid var(--border);
-  }
+.empty-state { text-align:center; padding:24px 0; font-size:13px; color:var(--text3); }
 </style>
 </head>
 <body>
 <div class="app">
 
-  <!-- Header -->
   <div class="header">
-    <div class="header-top">
+    <div class="hrow">
       <div>
-        <div class="header-title">استراحتنا 🏡</div>
-        <div class="header-sub" id="header-sub">مرحباً، اضغط لاختيار اسمك</div>
+        <div class="htitle">استراحتنا 🏡</div>
+        <div class="hname" id="header-name">مرحباً — أضف اسمك من الإعدادات</div>
       </div>
-      <div class="header-badge">
-        <span class="pulse-dot"></span>
-        <span id="online-count">0 في الاستراحة</span>
+      <div class="hlive">
+        <span class="hlive-dot"></span>
+        <span id="live-count">0 وصلوا</span>
       </div>
     </div>
-    <div class="header-pills">
-      <button class="h-pill active" id="pill-all" onclick="filterMembers('all')">الكل</button>
-      <button class="h-pill" id="pill-here" onclick="filterMembers('here')">في الاستراحة</button>
-      <button class="h-pill" id="pill-road" onclick="filterMembers('driving')">في الطريق</button>
+    <div class="stats">
+      <div class="stat"><div class="stat-n" id="cnt-here">0</div><div class="stat-l">في الاستراحة</div></div>
+      <div class="stat"><div class="stat-n" id="cnt-road">0</div><div class="stat-l">في الطريق</div></div>
+      <div class="stat"><div class="stat-n" id="cnt-away">0</div><div class="stat-l">لم يصل</div></div>
     </div>
   </div>
 
-  <!-- Screens -->
   <div class="screens">
 
     <!-- الرئيسية -->
     <div class="screen active" id="screen-home">
 
-      <div class="summary-bar">
-        <div class="sum-cell">
-          <div class="sum-num" id="count-here">0</div>
-          <div class="sum-label">في الاستراحة</div>
-        </div>
-        <div class="sum-cell">
-          <div class="sum-num" id="count-road">0</div>
-          <div class="sum-label">في الطريق</div>
-        </div>
-        <div class="sum-cell">
-          <div class="sum-num" id="count-away">0</div>
-          <div class="sum-label">بعيد</div>
-        </div>
+      <div id="arrived-hero" style="display:none" class="arrived-hero">
+        <div class="arrived-icon">🎉</div>
+        <div class="arrived-title">وصلت للاستراحة!</div>
+        <div class="arrived-sub" id="arrived-sub">تم إشعار بقية الأعضاء تلقائياً</div>
       </div>
 
-      <!-- Detection Card -->
-      <div class="card" id="main-detect-card">
-        <div class="card-header">
-          <div class="icon-box icon-blue">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><path d="M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M4.93 19.07l2.12-2.12M16.95 7.05l2.12-2.12"/></svg>
-          </div>
-          <div style="flex:1">
-            <div class="card-title">كشف الوصول</div>
-            <div class="card-sub">GPS + WiFi</div>
-          </div>
-          <span class="badge badge-amber" id="detect-badge">
-            <span style="width:6px;height:6px;border-radius:50%;background:currentColor;display:inline-block"></span>
-            يتحقق
-          </span>
-        </div>
-
-        <div class="detect-status">
-          <span class="detect-icon">📍</span>
-          <span class="detect-text" id="gps-text">GPS — جاري التحديد</span>
-          <span class="detect-val" id="gps-val">—</span>
-        </div>
-        <div class="detect-status">
-          <span class="detect-icon">📶</span>
-          <span class="detect-text" id="wifi-text">WiFi الاستراحة</span>
-          <span class="detect-val" id="wifi-val">—</span>
-        </div>
-
-        <div class="dist-ring" id="dist-ring">
-          <div class="dist-circle" id="dist-circle">
-            <div class="dist-num" id="dist-num">—</div>
-            <div class="dist-unit">متر</div>
-          </div>
-          <div class="dist-label" id="dist-label">المسافة عن الاستراحة</div>
-          <div class="prog-bar" style="max-width:200px;margin:10px auto 0"><div class="prog-fill" id="gps-prog" style="width:0%"></div></div>
-        </div>
-
-        <button class="checkin-btn btn-primary" id="checkin-btn" onclick="doCheckin()">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
-          سجّل حضوري الآن
-        </button>
+      <div class="gps-bar" id="gps-bar">
+        <span class="gps-icon">📍</span>
+        <span class="gps-text" id="gps-text">GPS — جاري التحديد</span>
+        <span class="gps-val" id="gps-val">—</span>
       </div>
 
-      <!-- Members -->
-      <div class="section-label">أعضاء الاستراحة</div>
-      <div class="card" style="padding: 4px 16px">
-        <div id="members-list"></div>
+      <div class="dist-wrap" id="dist-wrap">
+        <div class="dist-num" id="dist-num">—</div>
+        <div class="dist-unit" id="dist-unit">متر</div>
+        <div class="dist-lbl" id="dist-lbl">المسافة عن الاستراحة</div>
+        <div class="prog-bar" style="max-width:180px;margin:10px auto 0"><div class="prog-fill" id="gps-prog" style="width:0%"></div></div>
       </div>
 
+      <div class="members-card">
+        <div class="sec-lbl">الأعضاء</div>
+        <div id="members-list"><div class="empty-state">لا يوجد أعضاء بعد</div></div>
+      </div>
     </div>
 
     <!-- الإشعارات -->
     <div class="screen" id="screen-notif">
-      <div class="section-label">آخر التحديثات</div>
-      <div class="card" style="padding: 4px 16px">
+      <div class="sec-title">آخر التحديثات</div>
+      <div class="notif-card">
         <div id="notif-list">
           <div class="notif-item">
-            <div class="notif-icon-wrap" style="background:rgba(74,222,128,0.1)">✅</div>
+            <div class="notif-ic" style="background:var(--green-bg)">✅</div>
             <div class="notif-body">
-              <div class="notif-title">مرحباً بك في استراحتنا</div>
-              <div class="notif-desc">سيظهر هنا كل وصول وحركة للأعضاء تلقائياً</div>
-              <div class="notif-time">الآن</div>
+              <div class="notif-t">مرحباً بك في استراحتنا</div>
+              <div class="notif-d">سيظهر هنا وصول الأعضاء تلقائياً</div>
+              <div class="notif-ts">الآن</div>
             </div>
           </div>
         </div>
@@ -404,113 +200,75 @@
 
     <!-- الإعدادات -->
     <div class="screen" id="screen-settings">
-      <div class="section-label">الملف الشخصي</div>
-      <div class="setup-step">
-        <div class="step-header">
-          <div class="step-num done" id="step-name-num">1</div>
-          <div>
-            <div class="step-title">اسمك في المجموعة</div>
-            <div class="step-sub">سيظهر هذا الاسم للأعضاء</div>
-          </div>
+
+      <div class="sec-title">ملفك الشخصي</div>
+      <div class="scard">
+        <div class="s-hd">
+          <div class="s-num" id="sn1">1</div>
+          <div><div class="s-title">اسمك في المجموعة</div><div class="s-sub">يظهر لبقية الأعضاء</div></div>
         </div>
-        <div class="input-wrap">
-          <div class="input-label">الاسم</div>
-          <input type="text" id="input-name" placeholder="مثال: عبدالله" maxlength="15">
+        <div class="inp-wrap">
+          <div class="inp-lbl">الاسم</div>
+          <input type="text" id="inp-name" placeholder="مثال: عبدالله" maxlength="15">
         </div>
-        <button class="action-btn" onclick="saveName()">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+        <button class="abtn" onclick="saveName()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/></svg>
           حفظ الاسم
         </button>
       </div>
 
-      <div class="section-label">إعدادات الاستراحة</div>
-      <div class="setup-step">
-        <div class="step-header">
-          <div class="step-num" id="step-loc-num">2</div>
-          <div>
-            <div class="step-title">موقع الاستراحة (GPS)</div>
-            <div class="step-sub">ثبّت الموقع وأنت في الاستراحة</div>
-          </div>
+      <div class="sec-title">إعدادات الاستراحة</div>
+      <div class="scard">
+        <div class="s-hd">
+          <div class="s-num" id="sn2">2</div>
+          <div><div class="s-title">موقع الاستراحة</div><div class="s-sub">ثبّته مرة وحدة للجميع</div></div>
         </div>
-        <div id="loc-status" style="font-size:12px;color:var(--text2);margin-bottom:10px">لم يُحدد بعد</div>
-        <button class="action-btn" id="btn-set-loc" onclick="setLocation()">
+        <div class="loc-status" id="loc-status">لم يُحدد بعد</div>
+        <button class="abtn" id="btn-loc" onclick="setLocation()">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
           استخدم موقعي الحالي
         </button>
       </div>
 
-      <div class="setup-step">
-        <div class="step-header">
-          <div class="step-num" id="step-wifi-num">3</div>
-          <div>
-            <div class="step-title">شبكة WiFi الاستراحة</div>
-            <div class="step-sub">اسم الشبكة للكشف الفوري</div>
-          </div>
+      <div class="scard">
+        <div class="s-hd">
+          <div class="s-num" id="sn3">3</div>
+          <div><div class="s-title">نطاق الكشف</div><div class="s-sub">المسافة التي تعتبر وصولاً</div></div>
         </div>
-        <div class="input-wrap">
-          <div class="input-label">اسم الشبكة (SSID)</div>
-          <input type="text" id="input-wifi" placeholder="مثال: Istraha_Home" dir="ltr">
-        </div>
-        <button class="action-btn" onclick="saveWifi()">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0114.08 0M1.42 9a16 16 0 0121.16 0M8.53 16.11a6 6 0 016.95 0M12 20h.01"/></svg>
-          حفظ اسم الشبكة
-        </button>
-        <div class="wifi-chip" id="wifi-chip" style="display:none">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.55a11 11 0 0114.08 0M1.42 9a16 16 0 0121.16 0M8.53 16.11a6 6 0 016.95 0M12 20h.01"/></svg>
-          <span id="wifi-chip-text">—</span>
-        </div>
-      </div>
-
-      <div class="setup-step">
-        <div class="step-header">
-          <div class="step-num" id="step-radius-num">4</div>
-          <div>
-            <div class="step-title">نطاق الكشف</div>
-            <div class="step-sub">المسافة التي تعتبر "وصول"</div>
-          </div>
-        </div>
-        <div class="input-wrap">
-          <div class="input-label">المسافة بالأمتار: <strong id="radius-display">300</strong>م</div>
-          <input type="range" min="50" max="1000" step="50" value="300" id="radius-slider"
-            style="width:100%;accent-color:var(--accent);margin-top:6px"
-            oninput="document.getElementById('radius-display').textContent=this.value">
-        </div>
-        <button class="action-btn" onclick="saveRadius()">
+        <div class="inp-lbl">المسافة: <strong id="radius-val">300</strong> متر</div>
+        <input type="range" min="50" max="1000" step="50" value="300" id="radius-slider" style="width:100%;accent-color:#1d4ed8;margin:8px 0" oninput="document.getElementById('radius-val').textContent=this.value">
+        <button class="abtn" onclick="saveRadius()" style="margin-top:6px">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
           تأكيد
         </button>
       </div>
 
-      <div class="section-label">الكود المشترك</div>
-      <div class="setup-step">
-        <div class="step-header">
-          <div class="step-num">5</div>
-          <div>
-            <div class="step-title">رابط الاستراحة</div>
-            <div class="step-sub">شاركه مع الأعضاء</div>
-          </div>
+      <div class="sec-title">مشاركة الرابط</div>
+      <div class="scard">
+        <div class="s-hd">
+          <div class="s-num">4</div>
+          <div><div class="s-title">رابط الاستراحة</div><div class="s-sub">شاركه مع الأعضاء</div></div>
         </div>
-        <div class="share-link-box" id="share-link">—</div>
-        <button class="action-btn" style="margin-top:10px" onclick="copyLink()">
+        <div class="share-box" id="share-link">—</div>
+        <button class="abtn" onclick="copyLink()">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
           نسخ الرابط
         </button>
       </div>
-    </div>
 
+    </div>
   </div>
 
-  <!-- Bottom Nav -->
   <nav class="nav">
-    <button class="nav-btn active" id="nav-home" onclick="navigate('home')">
+    <button class="nb active" id="nb-home" onclick="navigate('home')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
       الرئيسية
     </button>
-    <button class="nav-btn" id="nav-notif" onclick="navigate('notif')">
+    <button class="nb" id="nb-notif" onclick="navigate('notif')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/></svg>
       الإشعارات
     </button>
-    <button class="nav-btn" id="nav-settings" onclick="navigate('settings')">
+    <button class="nb" id="nb-settings" onclick="navigate('settings')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
       الإعدادات
     </button>
@@ -519,13 +277,10 @@
 </div>
 
 <script type="module">
-// ============================
-// Firebase
-// ============================
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import { getDatabase, ref, set, onValue, off } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
 
-const firebaseConfig = {
+const fbApp = initializeApp({
   apiKey: "AIzaSyC9D75hvuCtUMY-86BH0uTHBKjIw6qEGsY",
   authDomain: "no-absence-any-more.firebaseapp.com",
   databaseURL: "https://no-absence-any-more-default-rtdb.europe-west1.firebasedatabase.app",
@@ -533,547 +288,329 @@ const firebaseConfig = {
   storageBucket: "no-absence-any-more.firebasestorage.app",
   messagingSenderId: "512858029084",
   appId: "1:512858029084:web:c0614287ad0e98729eb3d9"
-};
-const fbApp = initializeApp(firebaseConfig);
+});
 const db = getDatabase(fbApp);
-let roomRef = null;
-let roomListener = null;
+let roomRef = null, roomListener = null;
 
-function startFirebaseListener() {
+// ── State ──
+let state = {
+  myName: '', roomId: '',
+  istrahaLat: null, istrahaLng: null,
+  detectionRadius: 300,
+  myStatus: 'away',
+  members: {}, notifications: [],
+};
+let autoArrived = false;
+
+function save() {
+  const s = { ...state }; delete s.members; delete s.notifications;
+  localStorage.setItem('ist_state', JSON.stringify(s));
+}
+function load() {
+  try { Object.assign(state, JSON.parse(localStorage.getItem('ist_state') || '{}')); } catch(e) {}
+}
+
+// ── Firebase ──
+function startFirebase() {
   if (!state.roomId) return;
   if (roomListener && roomRef) off(roomRef, 'value', roomListener);
 
-  // Listen to members
   roomRef = ref(db, 'rooms/' + state.roomId + '/members');
-  roomListener = onValue(roomRef, (snapshot) => {
-    const data = snapshot.val();
-    if (!data) return;
-    Object.values(data).forEach(member => {
-      const isMe = member.name === state.myName;
+  roomListener = onValue(roomRef, snap => {
+    const data = snap.val(); if (!data) return;
+    Object.values(data).forEach(m => {
+      const isMe = m.name === state.myName;
       if (!isMe) {
-        const prev = state.members[member.name];
-        if (!prev || prev.status !== member.status) {
-          addNotification(member);
-        }
+        const prev = state.members[m.name];
+        if (!prev || prev.status !== m.status) pushNotif(m);
       }
-      state.members[member.name] = { ...member, isMe };
+      state.members[m.name] = { ...m, isMe };
     });
-    renderMembers();
-    renderCounts();
+    renderMembers(); renderCounts();
   });
 
-  // Listen to shared room settings (location + wifi + radius)
-  const settingsRef = ref(db, 'rooms/' + state.roomId + '/settings');
-  onValue(settingsRef, (snapshot) => {
-    const s = snapshot.val();
-    if (!s) return;
-    // Only apply if we don't have our own location set
+  const sRef = ref(db, 'rooms/' + state.roomId + '/settings');
+  onValue(sRef, snap => {
+    const s = snap.val(); if (!s) return;
     if (s.istrahaLat && !state.istrahaLat) {
       state.istrahaLat = s.istrahaLat;
       state.istrahaLng = s.istrahaLng;
-      save();
-      updateSettingsUI();
-      startGPSWatch();
-    }
-    if (s.wifiSSID && !state.wifiSSID) {
-      state.wifiSSID = s.wifiSSID;
-      document.getElementById('input-wifi').value = s.wifiSSID;
-      const chip = document.getElementById('wifi-chip');
-      chip.style.display = 'flex';
-      document.getElementById('wifi-chip-text').textContent = s.wifiSSID;
-      document.getElementById('step-wifi-num').className = 'step-num done';
-      document.getElementById('step-wifi-num').textContent = '✓';
-      save();
+      save(); updateLocUI(); startGPS();
     }
     if (s.detectionRadius && state.detectionRadius === 300) {
       state.detectionRadius = s.detectionRadius;
       document.getElementById('radius-slider').value = s.detectionRadius;
-      document.getElementById('radius-display').textContent = s.detectionRadius;
+      document.getElementById('radius-val').textContent = s.detectionRadius;
       save();
     }
   });
 }
 
-function saveSharedSettings() {
+function fbSet(path, val) {
+  set(ref(db, path), val).catch(() => {});
+}
+function broadcastMe() {
+  if (!state.roomId || !state.myName) return;
+  fbSet('rooms/' + state.roomId + '/members/' + state.myName,
+    { name: state.myName, status: state.myStatus, time: Date.now() });
+}
+function saveSettings() {
   if (!state.roomId) return;
-  const settingsRef = ref(db, 'rooms/' + state.roomId + '/settings');
-  const toSave = {};
-  if (state.istrahaLat) { toSave.istrahaLat = state.istrahaLat; toSave.istrahaLng = state.istrahaLng; }
-  if (state.wifiSSID) toSave.wifiSSID = state.wifiSSID;
-  if (state.detectionRadius) toSave.detectionRadius = state.detectionRadius;
-  if (Object.keys(toSave).length > 0) set(settingsRef, toSave).catch(() => {});
+  const s = {};
+  if (state.istrahaLat) { s.istrahaLat = state.istrahaLat; s.istrahaLng = state.istrahaLng; }
+  if (state.detectionRadius) s.detectionRadius = state.detectionRadius;
+  if (Object.keys(s).length) fbSet('rooms/' + state.roomId + '/settings', s);
 }
 
-function updateSettingsUI() {
-  if (state.istrahaLat) {
-    document.getElementById('loc-status').textContent =
-      `✓ محدد — ${state.istrahaLat.toFixed(4)}, ${state.istrahaLng.toFixed(4)}`;
-    document.getElementById('loc-status').style.color = 'var(--green)';
-    document.getElementById('step-loc-num').className = 'step-num done';
-    document.getElementById('step-loc-num').textContent = '✓';
-    const btn = document.getElementById('btn-set-loc');
-    btn.className = 'action-btn success';
-    btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px"><polyline points="20 6 9 17 4 12"/></svg>تم تثبيت الموقع`;
-  }
-}
-
-function broadcast(type, data) {
-  if (!state.roomId || !data.name) return;
-  const memberRef = ref(db, 'rooms/' + state.roomId + '/members/' + data.name);
-  set(memberRef, { ...data, updatedAt: Date.now() }).catch(() => {});
-}
-
-// ============================
-// State
-// ============================
-let state = {
-  myName: '',
-  istrahaLat: null,
-  istrahaLng: null,
-  wifiSSID: '',
-  detectionRadius: 300,
-  roomId: '',
-  myStatus: 'away', // away | driving | here
-  members: {},
-  notifications: [],
-  currentLat: null,
-  currentLng: null,
-};
-
-// ============================
-// Storage helpers
-// ============================
-function save() {
-  const s = { ...state };
-  delete s.members;
-  localStorage.setItem('istraha_state', JSON.stringify(s));
-}
-function load() {
-  try {
-    const s = JSON.parse(localStorage.getItem('istraha_state') || '{}');
-    Object.assign(state, s);
-  } catch(e) {}
-}
-
-// ============================
-// Room ID from URL or generate
-// ============================
+// ── Room ──
 function initRoom() {
-  const params = new URLSearchParams(location.search);
-  let id = params.get('room') || state.roomId;
-  if (!id) {
-    id = Math.random().toString(36).slice(2, 8).toUpperCase();
-  }
+  const p = new URLSearchParams(location.search);
+  let id = p.get('room') || state.roomId;
+  if (!id) id = Math.random().toString(36).slice(2, 8).toUpperCase();
   state.roomId = id;
-  // Update URL without reload
   history.replaceState(null, '', '?room=' + id);
   document.getElementById('share-link').textContent = location.href;
 }
 
-
-
-// ============================
-// Navigation
-// ============================
-function navigate(screen) {
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-  document.getElementById('screen-' + screen).classList.add('active');
-  document.getElementById('nav-' + screen).classList.add('active');
+// ── Nav ──
+function navigate(s) {
+  document.querySelectorAll('.screen').forEach(x => x.classList.remove('active'));
+  document.querySelectorAll('.nb').forEach(x => x.classList.remove('active'));
+  document.getElementById('screen-' + s).classList.add('active');
+  document.getElementById('nb-' + s).classList.add('active');
 }
 
-// ============================
-// Name
-// ============================
+// ── Settings ──
 function saveName() {
-  const v = document.getElementById('input-name').value.trim();
-  if (!v) { alert('من فضلك أدخل اسمك'); return; }
-  state.myName = v;
-  save();
-  document.getElementById('header-sub').textContent = 'مرحباً، ' + v;
-  document.getElementById('step-name-num').className = 'step-num done';
-  document.getElementById('step-name-num').textContent = '✓';
-  showToast('تم حفظ الاسم ✓');
-  initMyMember();
+  const v = document.getElementById('inp-name').value.trim();
+  if (!v) { toast('أدخل اسمك أولاً'); return; }
+  state.myName = v; save();
+  document.getElementById('header-name').textContent = 'مرحباً، ' + v;
+  markDone('sn1');
+  toast('تم حفظ الاسم ✓');
+  state.members[v] = { name: v, status: state.myStatus, time: Date.now(), isMe: true };
+  broadcastMe(); renderMembers(); renderCounts();
 }
 
-function initMyMember() {
-  if (!state.myName) return;
-  state.members[state.myName] = {
-    name: state.myName,
-    status: state.myStatus,
-    time: Date.now(),
-    isMe: true
-  };
-  broadcast('member_update', { name: state.myName, status: state.myStatus, time: Date.now() });
-  renderMembers();
-  renderCounts();
-}
-
-// ============================
-// Location
-// ============================
 function setLocation() {
-  const btn = document.getElementById('btn-set-loc');
-  btn.textContent = 'جاري التحديد...';
-  btn.disabled = true;
+  const btn = document.getElementById('btn-loc');
+  btn.textContent = 'جاري التحديد...'; btn.disabled = true;
   navigator.geolocation.getCurrentPosition(pos => {
     state.istrahaLat = pos.coords.latitude;
     state.istrahaLng = pos.coords.longitude;
-    save();
-    document.getElementById('loc-status').textContent =
-      `✓ تم التحديد — ${pos.coords.latitude.toFixed(4)}, ${pos.coords.longitude.toFixed(4)}`;
-    document.getElementById('loc-status').style.color = 'var(--green)';
-    document.getElementById('step-loc-num').className = 'step-num done';
-    document.getElementById('step-loc-num').textContent = '✓';
-    btn.className = 'action-btn success';
-    btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px"><polyline points="20 6 9 17 4 12"/></svg>تم تثبيت الموقع`;
-    btn.disabled = false;
-    showToast('تم تثبيت موقع الاستراحة ✓ — سيُحدَّث تلقائياً للأعضاء');
-    saveSharedSettings();
-    startGPSWatch();
-  }, err => {
-    btn.textContent = 'حاول مرة أخرى';
-    btn.disabled = false;
-    showToast('تعذّر الوصول للموقع — تحقق من الإذن');
+    save(); saveSettings(); updateLocUI();
+    btn.disabled = false; markDone('sn2');
+    toast('تم تثبيت موقع الاستراحة للجميع ✓');
+    startGPS();
+  }, () => {
+    btn.textContent = 'حاول مرة أخرى'; btn.disabled = false;
+    toast('تعذّر تحديد الموقع — تحقق من الإذن');
   }, { enableHighAccuracy: true });
-}
-
-function saveWifi() {
-  const v = document.getElementById('input-wifi').value.trim();
-  if (!v) { alert('أدخل اسم الشبكة'); return; }
-  state.wifiSSID = v;
-  save();
-  document.getElementById('step-wifi-num').className = 'step-num done';
-  document.getElementById('step-wifi-num').textContent = '✓';
-  const chip = document.getElementById('wifi-chip');
-  chip.style.display = 'flex';
-  document.getElementById('wifi-chip-text').textContent = v;
-  showToast('تم حفظ اسم الشبكة ✓ — سيُحدَّث تلقائياً للأعضاء');
-  saveSharedSettings();
 }
 
 function saveRadius() {
   state.detectionRadius = parseInt(document.getElementById('radius-slider').value);
-  save();
-  document.getElementById('step-radius-num').className = 'step-num done';
-  document.getElementById('step-radius-num').textContent = '✓';
-  showToast(`نطاق الكشف: ${state.detectionRadius} متر ✓`);
-  saveSharedSettings();
+  save(); saveSettings(); markDone('sn3');
+  toast('تم حفظ النطاق ✓');
 }
 
-// ============================
-// GPS Watch
-// ============================
-let watchId = null;
-let scanProg = 0;
+function updateLocUI() {
+  if (!state.istrahaLat) return;
+  document.getElementById('loc-status').textContent =
+    '✓ ' + state.istrahaLat.toFixed(4) + ', ' + state.istrahaLng.toFixed(4);
+  document.getElementById('loc-status').style.color = 'var(--green)';
+  const btn = document.getElementById('btn-loc');
+  btn.className = 'abtn success';
+  btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:15px;height:15px"><polyline points="20 6 9 17 4 12"/></svg>تم تثبيت الموقع';
+  markDone('sn2');
+}
 
-function startGPSWatch() {
+function markDone(id) {
+  const el = document.getElementById(id);
+  if (el) { el.className = 's-num done'; el.textContent = '✓'; }
+}
+
+function copyLink() {
+  navigator.clipboard.writeText(location.href).then(() => toast('تم نسخ الرابط ✓')).catch(() => toast('انسخ الرابط يدوياً'));
+}
+
+// ── GPS ──
+let watchId = null;
+function startGPS() {
   if (!navigator.geolocation) return;
   if (watchId) navigator.geolocation.clearWatch(watchId);
-
-  watchId = navigator.geolocation.watchPosition(pos => {
-    state.currentLat = pos.coords.latitude;
-    state.currentLng = pos.coords.longitude;
-    updateGPSUI(pos.coords);
-  }, err => {
-    document.getElementById('gps-text').textContent = 'GPS — تعذّر الوصول';
-    document.getElementById('gps-val').textContent = '✗';
-  }, { enableHighAccuracy: true, maximumAge: 10000, timeout: 15000 });
+  watchId = navigator.geolocation.watchPosition(onPos, onPosErr,
+    { enableHighAccuracy: true, maximumAge: 8000, timeout: 15000 });
 }
 
-function calcDist(lat1, lng1, lat2, lng2) {
-  const R = 6371000;
-  const dLat = (lat2 - lat1) * Math.PI / 180;
-  const dLng = (lng2 - lng1) * Math.PI / 180;
-  const a = Math.sin(dLat/2)*Math.sin(dLat/2) +
-    Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLng/2)*Math.sin(dLng/2);
-  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
-}
-
-function updateGPSUI(coords) {
+function onPos(pos) {
+  const { latitude: lat, longitude: lng } = pos.coords;
   document.getElementById('gps-text').textContent = 'GPS — يعمل';
   document.getElementById('gps-val').textContent = '✓';
 
-  if (state.istrahaLat && state.istrahaLng) {
-    const dist = Math.round(calcDist(coords.latitude, coords.longitude, state.istrahaLat, state.istrahaLng));
-    document.getElementById('dist-num').textContent = dist > 999 ? (dist/1000).toFixed(1) + 'كم' : dist;
-    document.getElementById('dist-unit').textContent = dist > 999 ? '' : 'متر';
-    document.getElementById('dist-label').textContent = dist < 100 ? '🎉 وصلت!' : 'المسافة عن الاستراحة';
+  if (!state.istrahaLat) return;
 
-    const radius = state.detectionRadius || 300;
-    const pct = Math.max(0, Math.min(100, (1 - dist / (radius * 3)) * 100));
-    document.getElementById('gps-prog').style.width = Math.round(pct) + '%';
+  const dist = Math.round(calcDist(lat, lng, state.istrahaLat, state.istrahaLng));
+  const radius = state.detectionRadius || 300;
+  const pct = Math.max(0, Math.min(100, (1 - dist / (radius * 3)) * 100));
 
-    if (dist <= radius) {
-      document.getElementById('dist-circle').classList.add('near');
-      autoArrive('gps');
-    } else {
-      document.getElementById('dist-circle').classList.remove('near');
+  // Distance display
+  if (dist >= 1000) {
+    document.getElementById('dist-num').textContent = (dist / 1000).toFixed(1);
+    document.getElementById('dist-unit').textContent = 'كيلومتر';
+  } else {
+    document.getElementById('dist-num').textContent = dist;
+    document.getElementById('dist-unit').textContent = 'متر';
+  }
+  document.getElementById('gps-prog').style.width = Math.round(pct) + '%';
+
+  if (dist <= radius) {
+    document.getElementById('gps-bar').className = 'gps-bar near';
+    document.getElementById('gps-text').textContent = 'وصلت!';
+    document.getElementById('dist-lbl').textContent = 'أنت داخل الاستراحة';
+    autoArrive();
+  } else {
+    document.getElementById('gps-bar').className = 'gps-bar';
+    document.getElementById('dist-lbl').textContent = 'المسافة عن الاستراحة';
+    if (state.myStatus === 'here') {
+      state.myStatus = 'away'; autoArrived = false;
+      document.getElementById('arrived-hero').style.display = 'none';
+      broadcastMe();
     }
   }
 }
 
-// ============================
-// Auto arrive
-// ============================
-let autoArrived = false;
-function autoArrive(method) {
+function onPosErr() {
+  document.getElementById('gps-text').textContent = 'GPS — تعذّر الوصول';
+  document.getElementById('gps-val').textContent = '✗';
+}
+
+function autoArrive() {
   if (autoArrived || state.myStatus === 'here') return;
+  if (!state.myName) { toast('أضف اسمك في الإعدادات أولاً'); navigate('settings'); return; }
   autoArrived = true;
-  markArrived(method === 'gps' ? 'وصل تلقائياً عبر GPS' : 'وصل تلقائياً عبر WiFi');
-}
-
-// ============================
-// Manual Check-in
-// ============================
-function doCheckin() {
-  if (state.myStatus === 'here') {
-    // Leave
-    state.myStatus = 'away';
-    autoArrived = false;
-    updateStatus('away');
-    const btn = document.getElementById('checkin-btn');
-    btn.className = 'checkin-btn btn-primary';
-    btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>سجّل حضوري الآن`;
-    document.getElementById('main-detect-card').style.borderColor = ''; document.getElementById('main-detect-card').style.background = '';
-    // Remove hero
-    const hero = document.getElementById('arrived-hero');
-    if (hero) hero.remove();
-    return;
-  }
-  markArrived('وصل يدوياً');
-}
-
-function markArrived(note) {
-  if (!state.myName) {
-    showToast('أضف اسمك أولاً في الإعدادات');
-    navigate('settings');
-    return;
-  }
   state.myStatus = 'here';
-  updateStatus('here');
-
-  // Update button
-  const btn = document.getElementById('checkin-btn');
-  btn.className = 'checkin-btn btn-success';
-  btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:18px;height:18px"><polyline points="20 6 9 17 4 12"/></svg>أنت في الاستراحة — اضغط للمغادرة`;
-
-  // Add hero
-  if (!document.getElementById('arrived-hero')) {
-    const hero = document.createElement('div');
-    hero.id = 'arrived-hero';
-    hero.className = 'arrived-hero';
-    hero.innerHTML = `<div class="arrived-hero-icon">🎉</div>
-      <div class="arrived-hero-title">وصلت للاستراحة!</div>
-      <div class="arrived-hero-sub">${note} — تم إشعار بقية الأعضاء</div>`;
-    document.getElementById('main-detect-card').before(hero);
-  }
-
-  document.getElementById('main-detect-card').style.borderColor = '#bbf7d0'; document.getElementById('main-detect-card').style.background = '#f0fdf4';
-  document.getElementById('detect-badge').className = 'badge badge-green';
-  document.getElementById('detect-badge').innerHTML = '<span style="width:6px;height:6px;border-radius:50%;background:currentColor;display:inline-block"></span>في الاستراحة';
-
-  broadcast('member_update', { name: state.myName, status: 'here', time: Date.now(), note });
-  addNotification({ name: state.myName, status: 'here', time: Date.now(), note });
+  state.members[state.myName] = { name: state.myName, status: 'here', time: Date.now(), isMe: true };
+  broadcastMe();
+  document.getElementById('arrived-hero').style.display = 'block';
+  renderMembers(); renderCounts();
+  pushNotif({ name: state.myName, status: 'here', time: Date.now() });
   save();
 }
 
-function updateStatus(s) {
-  state.myStatus = s;
-  if (state.myName) {
-    state.members[state.myName] = { name: state.myName, status: s, time: Date.now(), isMe: true };
-    broadcast('member_update', { name: state.myName, status: s, time: Date.now() });
-    renderMembers();
-    renderCounts();
-  }
-  save();
+function calcDist(lat1, lng1, lat2, lng2) {
+  const R = 6371000, dLat = (lat2-lat1)*Math.PI/180, dLng = (lng2-lng1)*Math.PI/180;
+  const a = Math.sin(dLat/2)**2 + Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLng/2)**2;
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
 }
 
-// ============================
-// Render members
-// ============================
-const COLORS = ['#38bdf8','#4ade80','#fb923c','#a78bfa','#f472b6','#34d399','#fbbf24'];
-function getColor(name) { let h=0; for(let c of name) h+=c.charCodeAt(0); return COLORS[h%COLORS.length]; }
+// ── Render ──
+const COLORS = ['#dbeafe','#dcfce7','#fef9c3','#fce7f3','#ede9fe','#ffedd5'];
+const TCOLORS= ['#1e40af','#15803d','#854d0e','#9d174d','#6d28d9','#9a3412'];
+function getColor(name) { let h=0; for(let c of name) h+=c.charCodeAt(0); return [COLORS[h%COLORS.length], TCOLORS[h%TCOLORS.length]]; }
 function initials(n) { return n ? n.slice(0,2) : '?'; }
 
 function renderMembers() {
   const list = document.getElementById('members-list');
   const members = Object.values(state.members);
-  if (members.length === 0) {
-    list.innerHTML = '<div style="padding:16px 0;text-align:center;font-size:13px;color:var(--text2)">لا يوجد أعضاء بعد — أضف اسمك في الإعدادات</div>';
-    return;
-  }
-  // Sort: here first, then driving, then away
-  const order = { here: 0, driving: 1, away: 2 };
-  members.sort((a, b) => (order[a.status]||2) - (order[b.status]||2));
-  const filtered = currentFilter === 'all' ? members : members.filter(m => m.status === currentFilter);
-  members.splice(0, members.length, ...filtered);
+  if (!members.length) { list.innerHTML = '<div class="empty-state">لا يوجد أعضاء بعد</div>'; return; }
+  members.sort((a,b) => ({here:0,driving:1,away:2}[a.status]||2) - ({here:0,driving:1,away:2}[b.status]||2));
   list.innerHTML = members.map(m => {
-    const avClass = m.status === 'here' ? 'av-arrived' : m.status === 'driving' ? 'av-driving' : 'av-away';
-    const badge = m.status === 'here'
-      ? '<span class="badge badge-green">✓ في الاستراحة</span>'
-      : m.status === 'driving'
-      ? '<span class="badge badge-amber">🚗 في الطريق</span>'
-      : '<span class="badge badge-muted">بعيد</span>';
-    const timeStr = m.time ? timeAgo(m.time) : '';
-    return `<div class="member-item">
-      <div class="avatar ${avClass}" style="color:${getColor(m.name)}">${initials(m.name)}</div>
-      <div class="member-info">
-        <div class="member-name">${m.name}${m.isMe ? ' (أنت)' : ''}</div>
-        <div class="member-status">${timeStr}</div>
+    const [bg, tc] = getColor(m.name);
+    const avCls = m.status==='here' ? 'av av-here' : m.status==='driving' ? 'av av-road' : 'av av-away';
+    const dotCls = m.status==='here' ? 'status-dot dot-here' : m.status==='driving' ? 'status-dot dot-road' : 'status-dot dot-away';
+    const sub = m.status==='here' ? 'في الاستراحة' : m.status==='driving' ? 'في الطريق' : 'لم يصل بعد';
+    return `<div class="member">
+      <div class="${avCls}" style="background:${bg};color:${tc}">${initials(m.name)}</div>
+      <div class="m-info">
+        <div class="m-name">${m.name}${m.isMe?' (أنت)':''}</div>
+        <div class="m-sub">${sub}</div>
       </div>
-      ${badge}
+      <span class="${dotCls}"></span>
     </div>`;
   }).join('');
 }
 
 function renderCounts() {
-  const members = Object.values(state.members);
-  const here = members.filter(m => m.status === 'here').length;
-  const road = members.filter(m => m.status === 'driving').length;
-  const away = members.filter(m => m.status === 'away').length;
-  document.getElementById('count-here').textContent = here;
-  document.getElementById('count-road').textContent = road;
-  document.getElementById('count-away').textContent = away;
-  document.getElementById('online-count').textContent = here + ' في الاستراحة';
+  const ms = Object.values(state.members);
+  const here = ms.filter(m=>m.status==='here').length;
+  const road = ms.filter(m=>m.status==='driving').length;
+  const away = ms.filter(m=>m.status==='away').length;
+  document.getElementById('cnt-here').textContent = here;
+  document.getElementById('cnt-road').textContent = road;
+  document.getElementById('cnt-away').textContent = away;
+  document.getElementById('live-count').textContent = here + ' وصلوا';
 }
 
-function timeAgo(ts) {
-  const d = Math.floor((Date.now() - ts) / 1000);
-  if (d < 60) return 'الآن';
-  if (d < 3600) return `منذ ${Math.floor(d/60)} دقيقة`;
-  return `منذ ${Math.floor(d/3600)} ساعة`;
-}
-
-// ============================
-// Notifications
-// ============================
-function addNotification(data) {
-  if (!data.name || !data.status) return;
-  const statusText = data.status === 'here' ? 'وصل للاستراحة' : data.status === 'driving' ? 'في الطريق' : 'غادر الاستراحة';
-  const icon = data.status === 'here' ? '✅' : data.status === 'driving' ? '🚗' : '👋';
-  const iconBg = data.status === 'here' ? 'rgba(74,222,128,0.1)' : 'rgba(251,191,36,0.1)';
-
-  state.notifications.unshift({ ...data, statusText, icon, iconBg, ts: Date.now() });
+// ── Notifications ──
+function pushNotif(m) {
+  if (!m.name) return;
+  const txt = m.status==='here' ? 'وصل للاستراحة' : m.status==='driving' ? 'في الطريق' : 'غادر الاستراحة';
+  const icon = m.status==='here' ? '✅' : m.status==='driving' ? '🚗' : '👋';
+  const ibg = m.status==='here' ? 'var(--green-bg)' : 'var(--amber-bg)';
+  const item = { name: m.name, txt, icon, ibg, ts: Date.now() };
+  state.notifications.unshift(item);
   if (state.notifications.length > 30) state.notifications.pop();
-
-  renderNotifications();
-}
-
-function renderNotifications() {
   const list = document.getElementById('notif-list');
-  if (state.notifications.length === 0) return;
-  list.innerHTML = state.notifications.map(n => `
-    <div class="notif-item">
-      <div class="notif-icon-wrap" style="background:${n.iconBg}">${n.icon}</div>
+  list.innerHTML = state.notifications.map(n =>
+    `<div class="notif-item">
+      <div class="notif-ic" style="background:${n.ibg}">${n.icon}</div>
       <div class="notif-body">
-        <div class="notif-title">${n.name} — ${n.statusText}</div>
-        <div class="notif-desc">${n.note || ''}</div>
-        <div class="notif-time">${timeAgo(n.ts)}</div>
+        <div class="notif-t">${n.name} — ${n.txt}</div>
+        <div class="notif-ts">${timeAgo(n.ts)}</div>
       </div>
     </div>`).join('');
 }
 
-// ============================
-// Share link
-// ============================
-function copyLink() {
-  const link = location.href;
-  navigator.clipboard.writeText(link).then(() => showToast('تم نسخ الرابط ✓'))
-    .catch(() => showToast('افتح التطبيق وانسخ الرابط يدوياً'));
+function timeAgo(ts) {
+  const d = Math.floor((Date.now()-ts)/1000);
+  if (d<60) return 'الآن';
+  if (d<3600) return 'منذ '+Math.floor(d/60)+' دقيقة';
+  return 'منذ '+Math.floor(d/3600)+' ساعة';
 }
 
-// ============================
-// Toast
-// ============================
-function showToast(msg) {
-  let t = document.getElementById('toast');
+// ── Toast ──
+function toast(msg) {
+  let t = document.getElementById('__toast');
   if (!t) {
-    t = document.createElement('div');
-    t.id = 'toast';
-    t.style.cssText = 'position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#1e3a8a;color:#fff;padding:10px 18px;border-radius:20px;font-size:13px;font-family:Tajawal,sans-serif;border:1px solid #3b82f6;z-index:999;pointer-events:none;transition:opacity 0.3s;white-space:nowrap';
+    t = document.createElement('div'); t.id = '__toast';
+    t.style.cssText = 'position:fixed;bottom:76px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:9px 16px;border-radius:20px;font-size:13px;font-family:Tajawal,sans-serif;z-index:999;pointer-events:none;transition:opacity .25s;white-space:nowrap';
     document.body.appendChild(t);
   }
-  t.textContent = msg;
-  t.style.opacity = '1';
-  clearTimeout(t._timer);
-  t._timer = setTimeout(() => t.style.opacity = '0', 2500);
+  t.textContent = msg; t.style.opacity = '1';
+  clearTimeout(t._t); t._t = setTimeout(() => t.style.opacity = '0', 2500);
 }
 
-// ============================
-// Init
-// ============================
-window.addEventListener('DOMContentLoaded', () => {
-  load();
-  initRoom();
-
-  if (state.myName) {
-    document.getElementById('input-name').value = state.myName;
-    document.getElementById('header-sub').textContent = 'مرحباً، ' + state.myName;
-    document.getElementById('step-name-num').className = 'step-num done';
-    document.getElementById('step-name-num').textContent = '✓';
-  }
-  if (state.wifiSSID) {
-    document.getElementById('input-wifi').value = state.wifiSSID;
-    const chip = document.getElementById('wifi-chip');
-    chip.style.display = 'flex';
-    document.getElementById('wifi-chip-text').textContent = state.wifiSSID;
-    document.getElementById('step-wifi-num').className = 'step-num done';
-    document.getElementById('step-wifi-num').textContent = '✓';
-  }
-  if (state.istrahaLat) {
-    document.getElementById('loc-status').textContent = `✓ محدد — ${state.istrahaLat.toFixed(4)}, ${state.istrahaLng.toFixed(4)}`;
-    document.getElementById('loc-status').style.color = 'var(--green)';
-    document.getElementById('step-loc-num').className = 'step-num done';
-    document.getElementById('step-loc-num').textContent = '✓';
-  }
-  if (state.detectionRadius) {
-    document.getElementById('radius-slider').value = state.detectionRadius;
-    document.getElementById('radius-display').textContent = state.detectionRadius;
-  }
-
-  initMyMember();
-  startGPSWatch();
-  startFirebaseListener();
-
-  // Request notification permission
-  if ('Notification' in window && Notification.permission === 'default') {
-    setTimeout(() => Notification.requestPermission(), 3000);
-  }
-
-  // Service worker
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
-  }
-});
-
-// Expose functions to global scope (required for onclick in module scripts)
+// ── Init ──
 window.navigate = navigate;
 window.saveName = saveName;
 window.setLocation = setLocation;
-window.saveWifi = saveWifi;
 window.saveRadius = saveRadius;
-window.doCheckin = doCheckin;
 window.copyLink = copyLink;
 
-// Filter members
-let currentFilter = 'all';
-function filterMembers(filter) {
-  currentFilter = filter;
-  ['all','here','road'].forEach(id => {
-    const el = document.getElementById('pill-' + id);
-    if (el) el.classList.remove('active');
-  });
-  const pillId = filter === 'driving' ? 'road' : filter;
-  const pill = document.getElementById('pill-' + pillId);
-  if (pill) pill.classList.add('active');
-  renderMembers();
-}
-
-window.toggleMethod = toggleMethod;
-window.filterMembers = filterMembers;
-window.saveSharedSettings = saveSharedSettings;
+window.addEventListener('DOMContentLoaded', () => {
+  load(); initRoom();
+  if (state.myName) {
+    document.getElementById('inp-name').value = state.myName;
+    document.getElementById('header-name').textContent = 'مرحباً، ' + state.myName;
+    markDone('sn1');
+  }
+  if (state.detectionRadius) {
+    document.getElementById('radius-slider').value = state.detectionRadius;
+    document.getElementById('radius-val').textContent = state.detectionRadius;
+  }
+  updateLocUI();
+  if (state.myName) {
+    state.members[state.myName] = { name: state.myName, status: state.myStatus, time: Date.now(), isMe: true };
+  }
+  renderMembers(); renderCounts();
+  startFirebase();
+  startGPS();
+  if ('Notification' in window && Notification.permission === 'default') {
+    setTimeout(() => Notification.requestPermission(), 3000);
+  }
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+});
 </script>
 </body>
 </html>
